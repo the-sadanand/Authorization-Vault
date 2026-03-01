@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  vault:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: authorization-vault
+    ports:
+      - "8545:8545"
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./cache:/app/cache
+    restart: unless-stopped
