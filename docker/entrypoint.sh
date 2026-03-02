@@ -2,11 +2,13 @@
 set -e
 
 echo "Starting Hardhat node..."
-npx hardhat node &
+
+# Start node in background
+npx hardhat node --hostname 0.0.0.0 &
 NODE_PID=$!
 
-# Wait for RPC
-echo "Waiting for node..."
+# Wait until RPC ready
+echo "Waiting for RPC..."
 until nc -z localhost 8545; do
   sleep 1
 done
@@ -14,7 +16,8 @@ done
 echo "Deploying contracts..."
 npx hardhat run scripts/deploy.js --network localhost
 
-echo "Contracts deployed ✔"
-echo "Container ready."
+echo "Deployment finished ✔"
+echo "Node running. Container ready."
 
+# Keep container alive by attaching to node process
 wait $NODE_PID

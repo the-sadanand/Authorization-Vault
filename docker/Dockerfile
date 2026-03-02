@@ -15,7 +15,7 @@ RUN npm ci --omit=optional && npm cache clean --force
 COPY . .
 
 # Make entrypoint executable
-RUN chmod +x docker/entrypoint.sh
+RUN apk add --no-cache bash netcat-openbsd
 
 # Expose Hardhat port
 EXPOSE 8545
